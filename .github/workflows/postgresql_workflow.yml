@@ -54,6 +54,12 @@ jobs:
       run: |
         PGPASSWORD=postgres psql -h localhost -U postgres -d test_db -f 03_create_views.sql          
         
-    - name: Run tests
+    - name: Create functions
+      run: |
+        PGPASSWORD=postgres psql -h localhost -U postgres -d test_db -f 04_create_functions.sql
+        
+    - name: Test function in SQL
+      run: |
+        PGPASSWORD=postgres psql -h localhost -U postgres -d test_db -f 05_test_function_sql.sql
       run: |
         pytest
