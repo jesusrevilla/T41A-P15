@@ -38,6 +38,7 @@ jobs:
         python -m pip install --upgrade pip
         pip install -r requirements.txt
 
+
     - name: Wait for PostgreSQL
       run: |
         sleep 10
@@ -53,7 +54,14 @@ jobs:
     - name: Create views
       run: |
         PGPASSWORD=postgres psql -h localhost -U postgres -d test_db -f 03_create_views.sql          
+        - name: Create functions
+      run: |
+        PGPASSWORD=postgres psql -h localhost -U postgres -d test_db -f 04_create_functions.sql
         
+    - name: Test function in SQL
+      run: |
+        PGPASSWORD=postgres psql -h localhost -U postgres -d test_db -f 05_test_function_sql.sql
+      
     - name: Run tests
       run: |
         pytest
